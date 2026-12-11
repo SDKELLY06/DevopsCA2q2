@@ -2,9 +2,9 @@ name: devops ca2 q2 CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [ BASH-CI ]
     paths:
-     - '**.htm'
+     - '**.html'
 
 permissions:
   contents: read
