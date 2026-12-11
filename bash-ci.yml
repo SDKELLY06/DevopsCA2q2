@@ -3,7 +3,8 @@ name: devops ca2 q2 CI/CD Pipeline
 on:
   push:
     branches: [ main ]
-    paths: - '**.sh'
+    paths:
+     - '**.sh'
 
 permissions:
   contents: read
@@ -25,3 +26,23 @@ jobs:
             bash -n "$script"      # Built-in Bash syntax check
             shellcheck "$script"   # Static analysis for common Bash bugs
           done
+
+cd-deploy:
+    needs: ci-htm
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Upload site files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
