@@ -25,4 +25,3 @@ jobs:
             bash -n "$script"      # Built-in Bash syntax check
             shellcheck "$script"   # Static analysis for common Bash bugs
           done
-
